@@ -1,0 +1,5 @@
+numpy>=2.0
+scipy>=1.11
+pandas>=2.0
+recordlinkage>=0.16
+matplotlib>=3.8

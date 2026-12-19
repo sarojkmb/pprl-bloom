@@ -1,0 +1,220 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+
+\makeatletter
+\newcommand{\linebreakand}{\end{@IEEEauthorhalign}\hfill\mbox{}\par\mbox{}\hfill\begin{@IEEEauthorhalign}}
+\makeatother
+
+\begin{document}
+
+\title{Fill Rate, Data Errors, and Hardening in\\ Bloom-Filter Record Linkage: An Empirical Study}
+
+\author{\IEEEauthorblockN{Saroj Kumar Behera}
+\IEEEauthorblockA{Independent Researcher\\
+Virginia, USA\\
+saroj@ieee.org}
+\and
+\IEEEauthorblockN{Shalloo Soni}
+\IEEEauthorblockA{Independent Researcher\\
+San Jose, CA, USA\\
+shalloo.soni@ieee.org}
+\and
+\IEEEauthorblockN{Sandeep Sonawane}
+\IEEEauthorblockA{Independent Researcher\\
+Mountain House, CA, USA\\
+s.sonawane2004@ieee.org}
+\linebreakand
+\IEEEauthorblockN{Vinod Koyakkilhouse}
+\IEEEauthorblockA{Independent Researcher\\
+Mountain House, CA, USA\\
+vinod.koyakkilhouse@ieee.org}
+\and
+\IEEEauthorblockN{Arun Sasikumaran}
+\IEEEauthorblockA{Independent Researcher\\
+Austin, TX, USA\\
+arun.sasikumaran@ieee.org}}
+
+\maketitle
+
+\begin{abstract}
+Privacy-preserving record linkage (PPRL) allows two organizations to find records that refer to the same person without sharing names or dates of birth in plain text. A common approach hashes the character q-grams of each record into a Bloom filter under a secret key and compares filters with the Dice coefficient. Whoever deploys it must choose the filter length, the number of hash functions, the encoding granularity and any hardening, usually with little evidence of what each choice costs. We measure these costs on the public Febrl benchmarks and compare every record pair, so blocking plays no role in the results. On Febrl-4 (50 settings) and Febrl-3 (18 settings), the mean fill rate of the filters tracked the accuracy loss closely (Spearman $\rho=-0.98$ and $-0.97$). A frequently used configuration that sets 75\% of the bits reduced the best F1 from 0.994 to 0.951, whereas configurations at or below half fill stayed within 0.01 of plaintext on Febrl-4 and within 0.025 on Febrl-3. A simple approximation of how chance bit collisions raise the scores of non-matching pairs explains this pattern. Data errors caused much larger losses than encoding, but the gap between encoded and plaintext matching grew with the number of errors, reaching 0.08 in average precision at four errors per record. XOR folding and bit flipping with probability up to 0.1 changed accuracy little, and neither prevented a surname-frequency attack; a flip probability of 0.2 did, at a cost of 0.08--0.10 in F1. All code and scripts are publicly available.
+\end{abstract}
+
+\begin{IEEEkeywords}
+privacy-preserving record linkage, Bloom filters, entity resolution, data quality, frequency attack
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Health researchers, statistical agencies and financial institutions regularly need to link records held by different organizations. Matching on names and dates of birth directly means that each side must reveal them to the other or to a third party. Privacy-preserving record linkage (PPRL) removes that need~\cite{vatsalan2013}. A widely used approach encodes identifiers into Bloom filters~\cite{bloom1970}: each value is split into character q-grams, each q-gram is hashed to $k$ of $L$ bit positions under a key known only to the data owners, and encoded records are compared with the Dice coefficient~\cite{schnell2009}. Because similar strings share q-grams, the encoding tolerates typing errors. It has been applied to large real-world data~\cite{randall2014} and attacked repeatedly~\cite{kuzu2011,niedermeyer2014,christen2019precise,vidanage2019}, prompting hardening methods~\cite{schnell2016xor,schnell2016blip,alaggan2012}.
+
+Anyone adopting the method has to choose $L$ and $k$, decide between one filter per record (a cryptographic long-term key, CLK~\cite{schnell2011clk}) and one per attribute, and decide whether to harden the filters. Earlier studies examine these choices one at a time, on different data and with different evaluation rules. This paper compares them on the same public benchmarks with a single procedure. The occupancy formula for Bloom filters is well known, so our contribution is empirical:
+\begin{itemize}
+\item An exact all-pairs comparison of plaintext and encoded matching on Febrl-4 and Febrl-3, with thresholds also calibrated on held-out data and a condition with unmatched records (Sections~\ref{sec:setup}--\ref{sec:cost}).
+\item Evidence that, within the tested settings, mean fill rate predicts the accuracy cost of encoding better than $L$ or $k$ alone, with an approximation that explains the mechanism (Section~\ref{sec:cost}).
+\item A controlled error study showing how encoding and data errors interact (Section~\ref{sec:errors}).
+\item A joint measurement of what XOR folding and BLIP cost in accuracy and how they affect one specific attack: surname recovery by frequency alignment, with oracle and independent auxiliary data (Section~\ref{sec:hardening}).
+\end{itemize}
+
+\section{Background and Related Work}
+
+\textbf{Encoding.} Schnell et al.~\cite{schnell2009} hash the bigrams of each identifier into a Bloom filter with keyed double hashing, $h_i(g)=(h_1(g)+i\,h_2(g)) \bmod L$ for $i=0,\dots,k-1$~\cite{kirsch2008}. A CLK~\cite{schnell2011clk} places all attributes of a record in one filter; attribute-level encodings keep one filter per attribute and combine the scores~\cite{durham2014}. For $n$ q-grams, the expected fraction of set bits is $1-e^{-kn/L}$, which equals one half when $k=(L/n)\ln 2$.
+
+\textbf{Attacks.} Bloom-filter encoding is not encryption. Attribute-level filters leak value frequencies, which frequency and constraint-satisfaction attacks exploit~\cite{kuzu2011,niedermeyer2014}; record-level filters are vulnerable to pattern-mining attacks that recover q-grams~\cite{christen2019precise,vidanage2019}.
+
+\textbf{Hardening.} XOR folding combines the two halves of a filter bitwise~\cite{schnell2016xor}. BLIP flips each bit independently with probability $p$, a randomized-response mechanism with a per-bit differential-privacy parameter $\varepsilon=\ln((1-p)/p)$~\cite{alaggan2012,schnell2016blip}.
+
+\textbf{Evaluation.} The F-measure has known weaknesses for comparing linkage methods~\cite{hand2018}, so we also report average precision and results at a threshold fixed in advance. Febrl~\cite{christen2008febrl} is a standard synthetic benchmark~\cite{christen2012}.
+
+\section{Experimental Setup}\label{sec:setup}
+
+\textbf{Data.} We use two Febrl datasets distributed with the Python Record Linkage Toolkit~\cite{debruin2019}. \emph{Febrl-4} is a two-file linkage task: 5,000 originals and 5,000 corrupted duplicates, one per original (25 million pairs, 5,000 true links). \emph{Febrl-3} is a deduplication task: 5,000 records, 2,000 originals with up to five duplicates each (12.5 million unordered pairs, 6,538 true links). Two attribute sets are used: \emph{full} (given name, surname, street number, two address lines, suburb, postcode, state, date of birth) and \emph{QID} (given name, surname, date of birth, postcode). The Febrl social security number is never used.
+
+\textbf{Methods.} All methods use padded bigrams and the Dice coefficient. \emph{Plaintext (record)} compares the attribute-tagged q-gram sets of two records; it is the similarity a CLK approximates. \emph{Plaintext (attribute)} averages per-attribute Dice over attributes present in both records. \emph{CLK} uses one $L$-bit filter per record, with HMAC-SHA256 double hashing and the attribute name mixed into the key. \emph{Attribute-level BF} uses one 256-bit filter per attribute and the same averaging as plaintext (attribute). Encoding cost is therefore measured within each aggregation: CLK against plaintext (record), attribute-level BF against plaintext (attribute).
+
+\textbf{Parameters and fill rate.} By default $k$ follows the half-fill rule with $n$ the mean number of q-grams per record (CLK) or per non-empty attribute pooled over attributes (attribute-level, \emph{shared} $k$): on the full set $k=10$ for a 1,024-bit CLK ($n=71.0$) and $k=22$ per attribute ($n=8.1$); on QID $k=26$ ($n=27.7$) and $k=25$ ($n=7.0$). We also test a separate half-fill $k$ for each attribute (\emph{per-attribute} $k$, from 12 for address line 1 to 61 for street number) and the common setting $L=1024$, $k=20$. \emph{Fill rate} is the fraction of set bits in a filter, averaged over the records of one file (over non-empty attribute filters for attribute-level encodings).
+
+\textbf{Evaluation.} Every pair is compared, so recall is never limited by blocking. We report: (i) \emph{best F1} with its precision and recall, choosing the threshold on the evaluated data (an oracle quantity); (ii) average precision (AP); (iii) \emph{calibrated F1} (F1$_{\text{cal}}$): records are split at random into two halves, the best-F1 threshold is chosen on one half and applied unchanged to the other; (iv) a 50\%-overlap condition in which a random half of the second file is removed, so half of the first file's records have no true match. Encoded results are means over three keys; the maximum standard deviation of F1 is 0.004 on Febrl-4 and 0.06 on the generated error files.
+
+\textbf{Error model.} Starting from the 5,000 Febrl-4 originals, we create a second file in which every record receives exactly $m\in\{0,\dots,4\}$ errors, all inside the QID attributes. Each error is drawn from the types that can still change the record, so none is a no-op: a typo (insertion, deletion, substitution or transposition) in a non-empty name field, chosen uniformly, possibly the same field again; a missing value (a non-empty attribute is blanked and cannot be edited later); given and family names swapped (at most once, so it cannot be undone); and a date-of-birth error (a changed digit, or day and month exchanged when valid). We test a uniform mix of the four types and a skewed mix closer to registry experience (60\% typos, 20\% missing, 15\% date, 5\% swaps), plus single-type files with one error per record.
+
+\textbf{Attack.} The target is the encoded surnames of a random half of the Febrl-4 originals (2,500 records). The attacker holds a plaintext surname frequency list and pairs the $i$-th largest group of encodings with the $i$-th most frequent name. We vary the auxiliary list: \emph{oracle} (the duplicates of the same 2,500 people), \emph{independent} (the other 2,500 people), \emph{small} (500 random records of the other half) and \emph{noisy} (independent counts multiplied by log-normal noise, $\sigma=0.25$). Encodings are grouped exactly, or by connected components at Dice $\ge 0.9$ or $\ge 0.8$. The attacker picks the grouping without labels, as the one whose top-50 group-size profile is closest (L1 distance) to the auxiliary frequency profile; we also report the best grouping in hindsight as an upper bound. Groups are ranked by size (ties by lowest record index) and names by count (ties alphabetically). A group counts as recovered only if it has at least two records and the assigned surname is the true value of more than half of them. This measures \emph{attribute-value recovery}, not identification of a person. We repeat the attack over five keys, each with a new random split.
+
+\textbf{Implementation.} Python 3.13 and NumPy 2.5 on a single x86-64 Linux core; filters are bit-packed and compared with population counts. Code and scripts: \url{https://github.com/sarojkmb/pprl-bloom}.
+
+\section{The Cost of Encoding}\label{sec:cost}
+
+\begin{table}[t]
+\caption{Linkage quality, all pairs, 100\% overlap (means over three keys). P, R: precision and recall at the best-F1 threshold. F1$_{\text{cal}}$: threshold chosen on a held-out half.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Set & Method & $k$ & Fill & P & R & F1 & AP & F1$_{\text{cal}}$\\
+\midrule
+Full & Plaintext (record)   & -- & -- & .998 & .990 & .994 & .999 & .996\\
+     & CLK, common          & 20 & .75 & .991 & .913 & .951 & .959 & .951\\
+     & CLK, half-fill       & 10 & .50 & .993 & .980 & .986 & .996 & .988\\
+     & Plaintext (attribute)& -- & -- & .998 & .997 & .997 & 1.00 & .998\\
+     & Attr.\ BF, shared $k$& 22 & .48 & .996 & .993 & .994 & .999 & .995\\
+     & Attr.\ BF, per-attr.\ $k$ & var. & .52 & .997 & .996 & .997 & 1.00 & .997\\
+\midrule
+QID  & Plaintext (record)   & -- & -- & .987 & .889 & .935 & .952 & .939\\
+     & CLK, common          & 20 & .42 & .982 & .888 & .933 & .946 & .934\\
+     & CLK, half-fill       & 26 & .51 & .981 & .885 & .931 & .942 & .933\\
+     & Plaintext (attribute)& -- & -- & .992 & .876 & .930 & .950 & .939\\
+     & Attr.\ BF, shared $k$& 25 & .51 & .980 & .886 & .930 & .956 & .933\\
+     & Attr.\ BF, per-attr.\ $k$ & var. & .52 & .980 & .887 & .931 & .954 & .934\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} summarizes the main comparison on Febrl-4. On the full set the common CLK setting fills 75\% of its bits and loses 0.043 in F1 against plaintext (0.951 against 0.994); nearly all of the loss is recall (0.913). The half-fill hash count recovers most of it (0.986). Attribute-level filters with a shared $k$ reach 0.994 against 0.997 for their plaintext counterpart, and a separate $k$ per attribute closes the gap (0.997). The shared $k$ leaves attributes unevenly filled, from 0.23 (street number) to 0.74 (first address line); per-attribute $k$ brings every attribute to 0.49--0.54. On QID, all methods lie between 0.930 and 0.935: with 28 q-grams per record, even $k=20$ fills only 42\% of 1,024 bits.
+
+These results do not depend on the oracle threshold. A threshold chosen on one half of the records and applied to the other gives F1 within 0.008 of the best F1 on that half for every method. Removing half of the second file, so that half of the records have no match, changes best F1 by at most 0.003 and AP by at most 0.002.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_fill_rate.pdf}
+\caption{CLK parameter sweeps, full attribute set, means over three keys. (a) Febrl-4 best F1 against $k$ for five filter lengths. (b) The same 50 settings against mean fill rate. (c) Febrl-3 deduplication, 18 settings ($L\in\{512,1024,2048\}$, $k\in\{1,2,5,10,20,30\}$); dashed line: plaintext. Dotted lines mark half fill.}
+\label{fig:fill}
+\end{figure*}
+
+\textbf{Fill rate as predictor.} Fig.~\ref{fig:fill} sweeps $L$ and $k$. When F1 is plotted against $k$, the curves for different lengths look unrelated; plotted against fill rate, they almost coincide. On Febrl-4 the rank correlation between fill rate and F1 over 50 settings is $\rho=-0.98$: every setting with fill rate at most 0.3 reaches F1 $\ge 0.990$ (plaintext 0.994), every setting at or below half fill reaches $\ge 0.985$, and the four settings near 75\% fill score 0.935--0.954 whatever their length. Febrl-3 shows the same shape with a larger cost ($\rho=-0.97$; plaintext 0.989): settings at fill $\le 0.3$ reach $\ge 0.981$, near half fill 0.966--0.972, and near 75\% 0.893--0.907. Settings with similar fill but different $L$ differ by up to 0.02, so fill rate is not the only factor, and the half-fill point costs more on Febrl-3 than on Febrl-4. Fill rate also varies across records: at $L=1024$, $k=10$ the 5th--95th percentile range is 0.43--0.56, and per-record fill rank-correlates with record length ($\rho=0.97$). Trigrams raise the fill rate (0.79 at $k=20$) and lower F1 (0.935 against 0.951). These correlations are descriptive.
+
+\begin{table}[t]
+\caption{Mean Dice of true matches and non-matches, Febrl-4 full set, $L=1024$. ``Approx.'' is $s+(1-s)f$ with plaintext non-match Dice $s=0.126$ and fill rate $f$.}
+\label{tab:margin}
+\centering
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Encoding & Fill & Match & Non-match & Approx. & Margin\\
+\midrule
+Plaintext   & --   & 0.879 & 0.126 & --    & 0.752\\
+CLK, $k=2$  & 0.13 & 0.888 & 0.230 & 0.239 & 0.658\\
+CLK, $k=5$  & 0.29 & 0.901 & 0.365 & 0.382 & 0.536\\
+CLK, $k=10$ & 0.50 & 0.920 & 0.539 & 0.563 & 0.381\\
+CLK, $k=20$ & 0.75 & 0.949 & 0.760 & 0.782 & 0.190\\
+CLK, $k=30$ & 0.88 & 0.969 & 0.876 & 0.891 & 0.093\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The collision floor.} Table~\ref{tab:margin} illustrates the mechanism. Two \emph{independent} random filters with fill $f$ have expected Dice close to $f$. Real non-matching records also share some q-grams, whose bits always agree. If a fraction $s$ of the bits comes from shared q-grams and the rest overlap by chance, the expected Dice is roughly $s+(1-s)f$. This approximation, with $s$ set to the plaintext non-match Dice, tracks the measured non-match score within 0.01--0.025 (it ignores collisions between shared and unshared q-grams). Match scores rise much less, so the margin between matches and non-matches shrinks from 0.75 in plaintext to 0.38 at half fill and 0.19 at 75\% fill, and the threshold that separates them becomes fragile. In practice, $k$ should be set from the expected q-gram count of the attributes that are actually encoded, and the fill rate should be checked on a sample. A value of $k$ taken from another project can be badly wrong once the attribute set changes, as the difference between the full and QID results shows.
+
+\section{Encoding and Data Errors}\label{sec:errors}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_errors.pdf}
+\caption{Controlled errors on the QID set (AP, mean and standard deviation over three seeds). (a) Uniform mix of four error types. (b) Skewed mix: 60\% typos, 20\% missing, 15\% date, 5\% name swaps. (c) One error of a single type per record.}
+\label{fig:errors}
+\end{figure*}
+
+Fig.~\ref{fig:errors} shows AP as errors accumulate. For record-level matching, one error per record of the uniform mix lowers AP from 1.00 to 0.89 for both plaintext and CLK; encoding adds nothing measurable. The gap then widens: CLK trails plaintext by 0.02 at two errors, 0.06 at three and 0.08 at four (AP 0.414 against 0.493). The skewed mix degrades more slowly but shows the same widening (0.001, 0.018, 0.053, 0.088). Errors thus cost far more than encoding at every level we tested, but the two effects add up: as true matches lose shared q-grams, the collision floor consumes a larger share of what is left of the margin.
+
+The attribute-averaging methods, plaintext and encoded alike, collapse under multiple errors (AP 0.13 at four uniform errors). This is a property of the aggregation rule, not of encoding: averaging only over attributes present in both records lets a pair that shares one remaining attribute score as high as a full match. Single error types differ sharply (Fig.~\ref{fig:errors}(c)). Typos and date errors barely matter when the other attributes agree. A swap of given and family names is the most damaging: best F1 is 0.788 for plaintext (record), 0.781 for the CLK, 0.845 for plaintext (attribute) and 0.676 for attribute-level filters. Checking name order before encoding, or scoring both orders, is an inexpensive safeguard.
+
+Thresholds also fail to transfer across data quality. Applying each method's threshold calibrated on Febrl-4 to the generated files keeps F1 within 0.07 of its best at one uniform error, but at four errors the CLK's F1 falls from a best of 0.459 to 0.237, and on the name-swap file every method falls to 0.07--0.11. These conclusions hold for the tested error model; real error rates and their dependencies differ by registry.
+
+\section{Hardening and a Frequency Attack}\label{sec:hardening}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_tradeoff.pdf}
+\caption{Hardening on the QID set. (a) AP under BLIP with flip probability $p$, and for a CLK encoded at 2,048 bits and XOR-folded to 1,024. (b) Share of the 10 largest groups of encoded surnames assigned their true value, label-free grouping, mean and standard deviation over five keys; dotted line: oracle list with the best grouping in hindsight.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Surname-value recovery among the top-10 (top-20) largest groups, label-free grouping, mean over five keys. Standard deviations are 0.05--0.19.}
+\label{tab:attack}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Encoding & Oracle list & Independent & Small (500) & Noisy\\
+\midrule
+Attribute-level BF     & .44 (.30) & .28 (.20) & .14 (.09) & .14 (.09)\\
+\quad + XOR folding    & .44 (.30) & .32 (.20) & .18 (.11) & .08 (.06)\\
+\quad + BLIP $p=0.02$  & .44 (.30) & .28 (.21) & .14 (.08) & .06 (.05)\\
+\quad + BLIP $p=0.05$  & .34 (.28) & .26 (.16) & .20 (.11) & .10 (.06)\\
+\quad + BLIP $p=0.10$  & .44 (.33) & .34 (.21) & .16 (.08) & .08 (.05)\\
+\quad + BLIP $p=0.20$  & .00 (.00) & .00 (.00) & .04 (.02) & .04 (.02)\\
+CLK (record level)     & .06 (.03) & .02 (.01) & .04 (.03) & .10 (.05)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:attack} and Fig.~\ref{fig:tradeoff}(b) report the attack. Against unhardened attribute-level filters, an attacker with the oracle list recovers the surname of 4.4 of the 10 largest groups on average. With an independent sample of the same synthetic population the rate falls to 0.28, and with a small or noisy list to 0.14. The label-free grouping choice is at most 0.10 below the best grouping in hindsight. The quality of the auxiliary data matters at least as much as the encoding. A real attacker, whose name list would come from a different population, would probably do worse than in our independent condition.
+
+\textbf{XOR folding.} A 1,024-bit CLK with $k=26$ (fill 0.51) has AP 0.942; the same $k$ at 2,048 bits (fill 0.30) has 0.950, and folding it to 1,024 bits (fill 0.42) gives 0.946. Folding thus keeps most of the accuracy of the longer filter at the shorter length. Because folding is deterministic, identical surnames still produce identical folded filters, and recovery is unchanged within noise.
+
+\textbf{BLIP.} Flips are drawn independently for every bit of every filter, once per encoding run, with separate random streams for the two files. Up to $p=0.05$ AP drops by at most 0.009 for the CLK, and by 0.022 at $p=0.10$ (per-bit $\varepsilon$ from 4.6 at $p=0.01$ to 2.2 at $p=0.10$). Over the same range recovery does not fall below its unhardened level beyond the run-to-run variation (Table~\ref{tab:attack}), because grouping by similarity absorbs the flipped bits. At $p=0.20$ ($\varepsilon=1.4$ per bit) recovery falls to 0.04 or less, while F1 drops from 0.931 to 0.832 for the CLK and from 0.930 to 0.847 for attribute-level filters. A filter-level guarantee is much weaker than the per-bit $\varepsilon$, since neighbouring inputs differ in many bits; we report $\varepsilon$ only to locate the settings and claim no differential-privacy guarantee.
+
+The record-level CLK resists this attack (at most 0.10), because almost every record encodes to a distinct filter; it remains exposed to pattern-mining attacks that we do not test~\cite{christen2019precise,vidanage2019}.
+
+\section{Discussion}
+
+Within the data and settings we tested, the results point to three recommendations. First, set $k$ from the data and check the fill rate before linking. Lower occupancy was never worse in our sweeps, and half fill cost 0.008--0.023 in F1 while settings at or below 0.3 cost under 0.01; the privacy side of lower occupancy (fewer collisions to hide q-grams) is not measured here. Second, data quality matters more than encoding, but the two compound, and thresholds tuned on clean data do not transfer to noisier data, so calibrate on data of the quality being linked. Third, judge hardening against an attacker who groups by similarity: in our tests the settings that cost little accuracy did not reduce surname recovery, and the one that did cost 0.08--0.10 in F1. Attribute-level filters matched plaintext accuracy when $k$ was set per attribute, but they were the ones the attack could exploit.
+
+\section{Limitations}
+
+Both datasets are synthetic, and real registries differ in name distributions, error patterns and size. We compared all pairs of 5,000 records and did not study blocking. Best F1 uses a threshold chosen with knowledge of the true links; calibrated results reduce but do not remove this optimism, since both halves come from the same distribution. The attack is one simple frequency-alignment method; stronger cryptanalysis would likely recover more, so our numbers are not bounds on risk, and value recovery is not re-identification. The error model is synthetic, and three seeds per condition leave visible variation in some error and attack results. We evaluated one encoder family.
+
+\section{Conclusion}
+
+On Febrl-4 and Febrl-3, and within the tested Bloom-filter configurations, mean filter occupancy is a strong predictor of linkage degradation: keeping it at or below about one half preserves most plaintext accuracy, and lower occupancy preserves more. The tested synthetic data errors cause substantially larger losses than encoding, and the encoding gap widens as errors accumulate. Low-cost hardening did not prevent the evaluated similarity-aware surname-frequency attack, and the setting that did cost 0.08--0.10 in F1.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

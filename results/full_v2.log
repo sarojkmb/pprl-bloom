@@ -1,0 +1,390 @@
+E1: main comparison, calibration, 50% overlap
+  [full] q-grams/record=71.0 -> CLK k=10; q-grams/attribute=8.1 -> shared field k=22; per-attribute k={'given_name': 26, 'surname': 24, 'street_number': 61, 'address_1': 12, 'address_2': 14, 'suburb': 17, 'postcode': 36, 'state': 46, 'date_of_birth': 20}
+  E1   full plain_record plaintext_rec    seed=0 F1=0.9943 AP=0.9990 F1@t=0.9956
+  E1   full plain_record plaintext_rec    seed=0 F1=0.9960 AP=0.9995 F1@t=0.9968
+  E1   full plain_field  plaintext_fld    seed=0 F1=0.9973 AP=0.9999 F1@t=0.9982
+  E1   full plain_field  plaintext_fld    seed=0 F1=0.9978 AP=0.9999 F1@t=0.9988
+  E1   full clk          clk_common       seed=0 F1=0.9520 AP=0.9604 F1@t=0.9534 fill=0.75
+  E1   full clk          clk_common       seed=0 F1=0.9486 AP=0.9556 F1@t=0.9477 fill=0.75
+  E1   full clk          clk_common       seed=1 F1=0.9527 AP=0.9588 F1@t=0.9455 fill=0.75
+  E1   full clk          clk_common       seed=1 F1=0.9532 AP=0.9577 F1@t=0.9430 fill=0.75
+  E1   full clk          clk_common       seed=2 F1=0.9469 AP=0.9577 F1@t=0.9545 fill=0.75
+  E1   full clk          clk_common       seed=2 F1=0.9465 AP=0.9593 F1@t=0.9513 fill=0.75
+  E1   full clk          clk_half         seed=0 F1=0.9859 AP=0.9959 F1@t=0.9894 fill=0.50
+  E1   full clk          clk_half         seed=0 F1=0.9865 AP=0.9961 F1@t=0.9890 fill=0.50
+  E1   full clk          clk_half         seed=1 F1=0.9857 AP=0.9958 F1@t=0.9848 fill=0.50
+  E1   full clk          clk_half         seed=1 F1=0.9848 AP=0.9947 F1@t=0.9834 fill=0.50
+  E1   full clk          clk_half         seed=2 F1=0.9876 AP=0.9962 F1@t=0.9903 fill=0.50
+  E1   full clk          clk_half         seed=2 F1=0.9896 AP=0.9967 F1@t=0.9882 fill=0.50
+  E1   full field_bf     field_shared_k   seed=0 F1=0.9938 AP=0.9991 F1@t=0.9942 fill=0.48
+  E1   full field_bf     field_shared_k   seed=0 F1=0.9940 AP=0.9989 F1@t=0.9963 fill=0.48
+  E1   full field_bf     field_shared_k   seed=1 F1=0.9949 AP=0.9992 F1@t=0.9954 fill=0.48
+  E1   full field_bf     field_shared_k   seed=1 F1=0.9936 AP=0.9991 F1@t=0.9946 fill=0.48
+  E1   full field_bf     field_shared_k   seed=2 F1=0.9944 AP=0.9992 F1@t=0.9944 fill=0.48
+  E1   full field_bf     field_shared_k   seed=2 F1=0.9938 AP=0.9992 F1@t=0.9936 fill=0.48
+  E1   full field_bf     field_per_attr_k seed=0 F1=0.9967 AP=0.9996 F1@t=0.9962 fill=0.52
+  E1   full field_bf     field_per_attr_k seed=0 F1=0.9972 AP=0.9995 F1@t=0.9980 fill=0.52
+  E1   full field_bf     field_per_attr_k seed=1 F1=0.9967 AP=0.9996 F1@t=0.9964 fill=0.51
+  E1   full field_bf     field_per_attr_k seed=1 F1=0.9956 AP=0.9994 F1@t=0.9946 fill=0.51
+  E1   full field_bf     field_per_attr_k seed=2 F1=0.9971 AP=0.9996 F1@t=0.9976 fill=0.52
+  E1   full field_bf     field_per_attr_k seed=2 F1=0.9968 AP=0.9998 F1@t=0.9964 fill=0.52
+  [qid] q-grams/record=27.7 -> CLK k=26; q-grams/attribute=7.0 -> shared field k=25; per-attribute k={'given_name': 26, 'surname': 24, 'date_of_birth': 20, 'postcode': 36}
+  E1   qid  plain_record plaintext_rec    seed=0 F1=0.9353 AP=0.9517 F1@t=0.9393
+  E1   qid  plain_record plaintext_rec    seed=0 F1=0.9374 AP=0.9524 F1@t=0.9432
+  E1   qid  plain_field  plaintext_fld    seed=0 F1=0.9303 AP=0.9501 F1@t=0.9390
+  E1   qid  plain_field  plaintext_fld    seed=0 F1=0.9331 AP=0.9516 F1@t=0.9428
+  E1   qid  clk          clk_common       seed=0 F1=0.9320 AP=0.9446 F1@t=0.9376 fill=0.42
+  E1   qid  clk          clk_common       seed=0 F1=0.9339 AP=0.9465 F1@t=0.9400 fill=0.42
+  E1   qid  clk          clk_common       seed=1 F1=0.9319 AP=0.9459 F1@t=0.9294 fill=0.42
+  E1   qid  clk          clk_common       seed=1 F1=0.9288 AP=0.9433 F1@t=0.9251 fill=0.42
+  E1   qid  clk          clk_common       seed=2 F1=0.9338 AP=0.9465 F1@t=0.9348 fill=0.42
+  E1   qid  clk          clk_common       seed=2 F1=0.9314 AP=0.9442 F1@t=0.9324 fill=0.42
+  E1   qid  clk          clk_half         seed=0 F1=0.9310 AP=0.9412 F1@t=0.9358 fill=0.51
+  E1   qid  clk          clk_half         seed=0 F1=0.9322 AP=0.9434 F1@t=0.9390 fill=0.51
+  E1   qid  clk          clk_half         seed=1 F1=0.9303 AP=0.9444 F1@t=0.9284 fill=0.51
+  E1   qid  clk          clk_half         seed=1 F1=0.9279 AP=0.9418 F1@t=0.9221 fill=0.51
+  E1   qid  clk          clk_half         seed=2 F1=0.9312 AP=0.9415 F1@t=0.9342 fill=0.51
+  E1   qid  clk          clk_half         seed=2 F1=0.9289 AP=0.9395 F1@t=0.9291 fill=0.51
+  E1   qid  field_bf     field_shared_k   seed=0 F1=0.9290 AP=0.9550 F1@t=0.9354 fill=0.50
+  E1   qid  field_bf     field_shared_k   seed=0 F1=0.9315 AP=0.9570 F1@t=0.9390 fill=0.50
+  E1   qid  field_bf     field_shared_k   seed=1 F1=0.9323 AP=0.9574 F1@t=0.9289 fill=0.50
+  E1   qid  field_bf     field_shared_k   seed=1 F1=0.9278 AP=0.9538 F1@t=0.9250 fill=0.50
+  E1   qid  field_bf     field_shared_k   seed=2 F1=0.9301 AP=0.9556 F1@t=0.9362 fill=0.51
+  E1   qid  field_bf     field_shared_k   seed=2 F1=0.9279 AP=0.9594 F1@t=0.9279 fill=0.51
+  E1   qid  field_bf     field_per_attr_k seed=0 F1=0.9308 AP=0.9525 F1@t=0.9372 fill=0.52
+  E1   qid  field_bf     field_per_attr_k seed=0 F1=0.9348 AP=0.9560 F1@t=0.9416 fill=0.52
+  E1   qid  field_bf     field_per_attr_k seed=1 F1=0.9315 AP=0.9555 F1@t=0.9292 fill=0.52
+  E1   qid  field_bf     field_per_attr_k seed=1 F1=0.9269 AP=0.9515 F1@t=0.9214 fill=0.52
+  E1   qid  field_bf     field_per_attr_k seed=2 F1=0.9308 AP=0.9531 F1@t=0.9344 fill=0.52
+  E1   qid  field_bf     field_per_attr_k seed=2 F1=0.9287 AP=0.9569 F1@t=0.9323 fill=0.52
+E2m: collision floor
+                           fill  fill_sd  ...  nonmatch_model  margin
+method       L      k                     ...                        
+clk          1024.0 2.0   0.129    0.014  ...           0.239   0.658
+                    5.0   0.293    0.028  ...           0.382   0.536
+                    10.0  0.499    0.040  ...           0.563   0.381
+                    20.0  0.751    0.041  ...           0.782   0.190
+                    30.0  0.875    0.032  ...           0.891   0.093
+plain_record NaN    NaN     NaN      NaN  ...             NaN   0.752
+
+[6 rows x 8 columns]
+E2b: Febrl-3 deduplication sweep
+  E2b plaintext F1=0.9890 AP=0.9978
+  E2b       clk                           seed=0 F1=0.9810 AP=0.9957 fill=0.13
+  E2b       clk                           seed=1 F1=0.9850 AP=0.9959 fill=0.13
+  E2b       clk                           seed=2 F1=0.9831 AP=0.9961 fill=0.13
+  E2b       clk                           seed=0 F1=0.9782 AP=0.9938 fill=0.24
+  E2b       clk                           seed=1 F1=0.9809 AP=0.9952 fill=0.24
+  E2b       clk                           seed=2 F1=0.9829 AP=0.9954 fill=0.24
+  E2b       clk                           seed=0 F1=0.9675 AP=0.9846 fill=0.49
+  E2b       clk                           seed=1 F1=0.9653 AP=0.9849 fill=0.50
+  E2b       clk                           seed=2 F1=0.9666 AP=0.9855 fill=0.49
+  E2b       clk                           seed=0 F1=0.8998 AP=0.9083 fill=0.74
+  E2b       clk                           seed=1 F1=0.8812 AP=0.8942 fill=0.75
+  E2b       clk                           seed=2 F1=0.8987 AP=0.9050 fill=0.74
+  E2b       clk                           seed=0 F1=0.5317 AP=0.4606 fill=0.93
+  E2b       clk                           seed=1 F1=0.5457 AP=0.4844 fill=0.94
+  E2b       clk                           seed=2 F1=0.4871 AP=0.4226 fill=0.93
+  E2b       clk                           seed=0 F1=0.1055 AP=0.0242 fill=0.98
+  E2b       clk                           seed=1 F1=0.0990 AP=0.0197 fill=0.98
+  E2b       clk                           seed=2 F1=0.1097 AP=0.0272 fill=0.98
+  E2b       clk                           seed=0 F1=0.9865 AP=0.9968 fill=0.07
+  E2b       clk                           seed=1 F1=0.9875 AP=0.9971 fill=0.07
+  E2b       clk                           seed=2 F1=0.9867 AP=0.9968 fill=0.07
+  E2b       clk                           seed=0 F1=0.9855 AP=0.9964 fill=0.13
+  E2b       clk                           seed=1 F1=0.9859 AP=0.9971 fill=0.13
+  E2b       clk                           seed=2 F1=0.9857 AP=0.9969 fill=0.13
+  E2b       clk                           seed=0 F1=0.9826 AP=0.9952 fill=0.29
+  E2b       clk                           seed=1 F1=0.9808 AP=0.9953 fill=0.29
+  E2b       clk                           seed=2 F1=0.9836 AP=0.9958 fill=0.29
+  E2b       clk                           seed=0 F1=0.9716 AP=0.9885 fill=0.49
+  E2b       clk                           seed=1 F1=0.9696 AP=0.9876 fill=0.50
+  E2b       clk                           seed=2 F1=0.9732 AP=0.9888 fill=0.49
+  E2b       clk                           seed=0 F1=0.9134 AP=0.9140 fill=0.74
+  E2b       clk                           seed=1 F1=0.9051 AP=0.9144 fill=0.75
+  E2b       clk                           seed=2 F1=0.9024 AP=0.9115 fill=0.74
+  E2b       clk                           seed=0 F1=0.7623 AP=0.7406 fill=0.87
+  E2b       clk                           seed=1 F1=0.7485 AP=0.7237 fill=0.87
+  E2b       clk                           seed=2 F1=0.7612 AP=0.7360 fill=0.87
+  E2b       clk                           seed=0 F1=0.9866 AP=0.9972 fill=0.03
+  E2b       clk                           seed=1 F1=0.9886 AP=0.9975 fill=0.03
+  E2b       clk                           seed=2 F1=0.9883 AP=0.9973 fill=0.03
+  E2b       clk                           seed=0 F1=0.9866 AP=0.9973 fill=0.07
+  E2b       clk                           seed=1 F1=0.9880 AP=0.9975 fill=0.07
+  E2b       clk                           seed=2 F1=0.9872 AP=0.9974 fill=0.07
+  E2b       clk                           seed=0 F1=0.9858 AP=0.9969 fill=0.16
+  E2b       clk                           seed=1 F1=0.9857 AP=0.9970 fill=0.16
+  E2b       clk                           seed=2 F1=0.9864 AP=0.9970 fill=0.16
+  E2b       clk                           seed=0 F1=0.9824 AP=0.9956 fill=0.29
+  E2b       clk                           seed=1 F1=0.9828 AP=0.9959 fill=0.29
+  E2b       clk                           seed=2 F1=0.9845 AP=0.9962 fill=0.29
+  E2b       clk                           seed=0 F1=0.9722 AP=0.9897 fill=0.49
+  E2b       clk                           seed=1 F1=0.9729 AP=0.9897 fill=0.50
+  E2b       clk                           seed=2 F1=0.9715 AP=0.9898 fill=0.49
+  E2b       clk                           seed=0 F1=0.9508 AP=0.9654 fill=0.64
+  E2b       clk                           seed=1 F1=0.9507 AP=0.9658 fill=0.64
+  E2b       clk                           seed=2 F1=0.9502 AP=0.9663 fill=0.64
+E3: controlled errors
+  E3   qid  plain_record plaintext_rec    seed=0 F1=1.0000 AP=1.0000 F1@t=0.9905
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=1.0000 AP=1.0000 F1@t=0.9970
+  E3   qid  clk          clk_half         seed=0 F1=1.0000 AP=1.0000 F1@t=0.9856 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=0 F1=1.0000 AP=1.0000 F1@t=0.9903 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=1.0000 AP=1.0000 F1@t=0.9905
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=1.0000 AP=1.0000 F1@t=0.9970
+  E3   qid  clk          clk_half         seed=1 F1=1.0000 AP=1.0000 F1@t=0.9860 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=1 F1=1.0000 AP=1.0000 F1@t=0.9927 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=1.0000 AP=1.0000 F1@t=0.9905
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=1.0000 AP=1.0000 F1@t=0.9970
+  E3   qid  clk          clk_half         seed=2 F1=1.0000 AP=1.0000 F1@t=0.9866 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=2 F1=1.0000 AP=1.0000 F1@t=0.9891 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=0.8601 AP=0.8935 F1@t=0.8589
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.8565 AP=0.8316 F1@t=0.8333
+  E3   qid  clk          clk_half         seed=0 F1=0.8573 AP=0.8880 F1@t=0.8566 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.8525 AP=0.8413 F1@t=0.7790 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=0.8637 AP=0.8908 F1@t=0.8628
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.8585 AP=0.8242 F1@t=0.8351
+  E3   qid  clk          clk_half         seed=1 F1=0.8610 AP=0.8989 F1@t=0.8601 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.8540 AP=0.8424 F1@t=0.7787 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=0.8635 AP=0.8948 F1@t=0.8629
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.8611 AP=0.8356 F1@t=0.8386
+  E3   qid  clk          clk_half         seed=2 F1=0.8599 AP=0.8923 F1@t=0.8584 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.8578 AP=0.8468 F1@t=0.8019 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=0.7497 AP=0.7587 F1@t=0.7139
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.6960 AP=0.5111 F1@t=0.6423
+  E3   qid  clk          clk_half         seed=0 F1=0.7103 AP=0.7342 F1@t=0.6782 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.6827 AP=0.5127 F1@t=0.5331 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=0.7449 AP=0.7618 F1@t=0.7089
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.6750 AP=0.4645 F1@t=0.6350
+  E3   qid  clk          clk_half         seed=1 F1=0.7099 AP=0.7494 F1@t=0.6692 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.6594 AP=0.4712 F1@t=0.5356 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=0.7464 AP=0.7630 F1@t=0.7108
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.6886 AP=0.4988 F1@t=0.6463
+  E3   qid  clk          clk_half         seed=2 F1=0.7058 AP=0.7363 F1@t=0.6770 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.6724 AP=0.5018 F1@t=0.5283 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=0.6252 AP=0.6269 F1@t=0.5018
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.4645 AP=0.2040 F1@t=0.4216
+  E3   qid  clk          clk_half         seed=0 F1=0.5688 AP=0.5659 F1@t=0.4391 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.4375 AP=0.2013 F1@t=0.3512 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=0.6325 AP=0.6290 F1@t=0.5084
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.4659 AP=0.2048 F1@t=0.4321
+  E3   qid  clk          clk_half         seed=1 F1=0.5833 AP=0.5708 F1@t=0.4470 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.4482 AP=0.2062 F1@t=0.3727 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=0.6248 AP=0.6201 F1@t=0.5079
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.4665 AP=0.2110 F1@t=0.4438
+  E3   qid  clk          clk_half         seed=2 F1=0.5691 AP=0.5600 F1@t=0.4428 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.4478 AP=0.2087 F1@t=0.3650 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=0.5388 AP=0.5066 F1@t=0.2926
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.3333 AP=0.1354 F1@t=0.3127
+  E3   qid  clk          clk_half         seed=0 F1=0.4653 AP=0.4213 F1@t=0.2458 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.3266 AP=0.1350 F1@t=0.2680 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=0.5251 AP=0.4874 F1@t=0.2862
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.3363 AP=0.1311 F1@t=0.3170
+  E3   qid  clk          clk_half         seed=1 F1=0.4589 AP=0.4121 F1@t=0.2275 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.3171 AP=0.1319 F1@t=0.2776 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=0.5221 AP=0.4859 F1@t=0.2940
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.3518 AP=0.1384 F1@t=0.3301
+  E3   qid  clk          clk_half         seed=2 F1=0.4536 AP=0.4096 F1@t=0.2381 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.3367 AP=0.1359 F1@t=0.2835 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=0.9766 AP=0.9819 F1@t=0.9735
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.9719 AP=0.9546 F1@t=0.9518
+  E3   qid  clk          clk_half         seed=0 F1=0.9732 AP=0.9802 F1@t=0.9697 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.9677 AP=0.9569 F1@t=0.9065 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=0.9745 AP=0.9806 F1@t=0.9716
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.9715 AP=0.9604 F1@t=0.9582
+  E3   qid  clk          clk_half         seed=1 F1=0.9723 AP=0.9798 F1@t=0.9684 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.9683 AP=0.9636 F1@t=0.9290 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=0.9775 AP=0.9814 F1@t=0.9751
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.9758 AP=0.9681 F1@t=0.9604
+  E3   qid  clk          clk_half         seed=2 F1=0.9754 AP=0.9799 F1@t=0.9721 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.9709 AP=0.9706 F1@t=0.9289 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=0.9407 AP=0.9568 F1@t=0.9360
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.9072 AP=0.7851 F1@t=0.8778
+  E3   qid  clk          clk_half         seed=0 F1=0.9232 AP=0.9380 F1@t=0.9143 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.8820 AP=0.7804 F1@t=0.7810 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=0.9381 AP=0.9537 F1@t=0.9333
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.9011 AP=0.7715 F1@t=0.8761
+  E3   qid  clk          clk_half         seed=1 F1=0.9211 AP=0.9380 F1@t=0.9140 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.8799 AP=0.7678 F1@t=0.7832 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=0.9382 AP=0.9554 F1@t=0.9356
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.9091 AP=0.7986 F1@t=0.8608
+  E3   qid  clk          clk_half         seed=2 F1=0.9209 AP=0.9354 F1@t=0.9145 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.8777 AP=0.7910 F1@t=0.7346 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=0.8985 AP=0.9213 F1@t=0.8519
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.8245 AP=0.6697 F1@t=0.8037
+  E3   qid  clk          clk_half         seed=0 F1=0.8530 AP=0.8670 F1@t=0.8063 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.7815 AP=0.6495 F1@t=0.7106 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=0.8884 AP=0.9091 F1@t=0.8443
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.7902 AP=0.5599 F1@t=0.7705
+  E3   qid  clk          clk_half         seed=1 F1=0.8470 AP=0.8584 F1@t=0.7998 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.7417 AP=0.5425 F1@t=0.6696 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=0.8888 AP=0.9113 F1@t=0.8401
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.7906 AP=0.5743 F1@t=0.7676
+  E3   qid  clk          clk_half         seed=2 F1=0.8484 AP=0.8586 F1@t=0.7962 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.7311 AP=0.5498 F1@t=0.6537 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=0.8353 AP=0.8537 F1@t=0.7091
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.6833 AP=0.4558 F1@t=0.6703
+  E3   qid  clk          clk_half         seed=0 F1=0.7681 AP=0.7628 F1@t=0.6516 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.6117 AP=0.4281 F1@t=0.5924 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=0.8230 AP=0.8397 F1@t=0.6890
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.6484 AP=0.4612 F1@t=0.6327
+  E3   qid  clk          clk_half         seed=1 F1=0.7640 AP=0.7542 F1@t=0.6303 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.6078 AP=0.4429 F1@t=0.5677 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=0.8318 AP=0.8475 F1@t=0.6912
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.6517 AP=0.4658 F1@t=0.6362
+  E3   qid  clk          clk_half         seed=2 F1=0.7691 AP=0.7602 F1@t=0.6290 fill=0.51
+/root/pprl-bloom/experiments/../pprl/evaluate.py:66: RuntimeWarning: invalid value encountered in divide
+  f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0)
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.5937 AP=0.4311 F1@t=0.5530 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=1.0000 AP=1.0000 F1@t=0.9988
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.9998 AP=1.0000 F1@t=0.9989
+  E3   qid  clk          clk_half         seed=0 F1=1.0000 AP=1.0000 F1@t=0.9968 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.9985 AP=1.0000 F1@t=0.9951 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=1.0000 AP=1.0000 F1@t=0.9987
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.9997 AP=1.0000 F1@t=0.9985
+  E3   qid  clk          clk_half         seed=1 F1=1.0000 AP=1.0000 F1@t=0.9956 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.9985 AP=1.0000 F1@t=0.9944 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=1.0000 AP=1.0000 F1@t=0.9989
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.9997 AP=1.0000 F1@t=0.9988
+  E3   qid  clk          clk_half         seed=2 F1=0.9998 AP=1.0000 F1@t=0.9959 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.9986 AP=1.0000 F1@t=0.9943 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=0.9961 AP=0.9998 F1@t=0.9916
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.9855 AP=0.9714 F1@t=0.9122
+  E3   qid  clk          clk_half         seed=0 F1=0.9884 AP=0.9984 F1@t=0.9880 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.9855 AP=0.9714 F1@t=0.7727 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=0.9957 AP=0.9998 F1@t=0.9919
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.9844 AP=0.9694 F1@t=0.9142
+  E3   qid  clk          clk_half         seed=1 F1=0.9885 AP=0.9986 F1@t=0.9871 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.9844 AP=0.9694 F1@t=0.7995 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=0.9967 AP=0.9998 F1@t=0.9906
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.9860 AP=0.9724 F1@t=0.9152
+  E3   qid  clk          clk_half         seed=2 F1=0.9885 AP=0.9988 F1@t=0.9878 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.9860 AP=0.9724 F1@t=0.7911 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=0.7879 AP=0.8323 F1@t=0.1039
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=0.8449 AP=0.7383 F1@t=0.0694
+  E3   qid  clk          clk_half         seed=0 F1=0.7691 AP=0.8100 F1@t=0.1042 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=0 F1=0.6687 AP=0.7010 F1@t=0.1152 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=0.7879 AP=0.8323 F1@t=0.1039
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=0.8449 AP=0.7383 F1@t=0.0694
+  E3   qid  clk          clk_half         seed=1 F1=0.8010 AP=0.8466 F1@t=0.1025 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=1 F1=0.6921 AP=0.7216 F1@t=0.1137 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=0.7879 AP=0.8323 F1@t=0.1039
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=0.8449 AP=0.7383 F1@t=0.0694
+  E3   qid  clk          clk_half         seed=2 F1=0.7736 AP=0.8101 F1@t=0.0938 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=2 F1=0.6687 AP=0.7007 F1@t=0.1090 fill=0.51
+  E3   qid  plain_record plaintext_rec    seed=0 F1=1.0000 AP=1.0000 F1@t=0.9921
+  E3   qid  plain_field  plaintext_fld    seed=0 F1=1.0000 AP=1.0000 F1@t=0.9965
+  E3   qid  clk          clk_half         seed=0 F1=1.0000 AP=1.0000 F1@t=0.9879 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=0 F1=1.0000 AP=1.0000 F1@t=0.9905 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=1 F1=1.0000 AP=1.0000 F1@t=0.9929
+  E3   qid  plain_field  plaintext_fld    seed=1 F1=1.0000 AP=1.0000 F1@t=0.9965
+  E3   qid  clk          clk_half         seed=1 F1=1.0000 AP=1.0000 F1@t=0.9883 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=1 F1=1.0000 AP=1.0000 F1@t=0.9928 fill=0.50
+  E3   qid  plain_record plaintext_rec    seed=2 F1=1.0000 AP=1.0000 F1@t=0.9930
+  E3   qid  plain_field  plaintext_fld    seed=2 F1=1.0000 AP=1.0000 F1@t=0.9964
+  E3   qid  clk          clk_half         seed=2 F1=0.9999 AP=1.0000 F1@t=0.9881 fill=0.51
+  E3   qid  field_bf     field_shared_k   seed=2 F1=1.0000 AP=1.0000 F1@t=0.9912 fill=0.51
+E4: hardening
+  E4   qid  clk          clk_half         seed=0 F1=0.9310 AP=0.9412 fill=0.51
+  E4   qid  clk          clk_half         seed=1 F1=0.9303 AP=0.9444 fill=0.51
+  E4   qid  clk          clk_half         seed=2 F1=0.9312 AP=0.9415 fill=0.51
+  E4   qid  clk          clk_2L_unfolded  seed=0 F1=0.9337 AP=0.9488 fill=0.30
+  E4   qid  clk          clk_2L_unfolded  seed=1 F1=0.9341 AP=0.9514 fill=0.30
+  E4   qid  clk          clk_2L_unfolded  seed=2 F1=0.9336 AP=0.9495 fill=0.30
+  E4   qid  clk          clk_2L_xor_to_L  seed=0 F1=0.9340 AP=0.9457 fill=0.42
+  E4   qid  clk          clk_2L_xor_to_L  seed=1 F1=0.9335 AP=0.9479 fill=0.42
+  E4   qid  clk          clk_2L_xor_to_L  seed=2 F1=0.9341 AP=0.9440 fill=0.42
+  E4   qid  clk          clk_blip_0.0     seed=0 F1=0.9310 AP=0.9412 fill=0.51
+  E4   qid  clk          clk_blip_0.0     seed=1 F1=0.9303 AP=0.9444 fill=0.51
+  E4   qid  clk          clk_blip_0.0     seed=2 F1=0.9312 AP=0.9415 fill=0.51
+  E4   qid  clk          clk_blip_0.01    seed=0 F1=0.9293 AP=0.9402 fill=0.51
+  E4   qid  clk          clk_blip_0.01    seed=1 F1=0.9294 AP=0.9432 fill=0.51
+  E4   qid  clk          clk_blip_0.01    seed=2 F1=0.9303 AP=0.9398 fill=0.51
+  E4   qid  clk          clk_blip_0.02    seed=0 F1=0.9282 AP=0.9389 fill=0.51
+  E4   qid  clk          clk_blip_0.02    seed=1 F1=0.9278 AP=0.9413 fill=0.51
+  E4   qid  clk          clk_blip_0.02    seed=2 F1=0.9292 AP=0.9381 fill=0.51
+  E4   qid  clk          clk_blip_0.05    seed=0 F1=0.9229 AP=0.9335 fill=0.51
+  E4   qid  clk          clk_blip_0.05    seed=1 F1=0.9242 AP=0.9351 fill=0.51
+  E4   qid  clk          clk_blip_0.05    seed=2 F1=0.9248 AP=0.9328 fill=0.51
+  E4   qid  clk          clk_blip_0.1     seed=0 F1=0.9130 AP=0.9207 fill=0.51
+  E4   qid  clk          clk_blip_0.1     seed=1 F1=0.9131 AP=0.9207 fill=0.51
+  E4   qid  clk          clk_blip_0.1     seed=2 F1=0.9132 AP=0.9199 fill=0.51
+  E4   qid  clk          clk_blip_0.2     seed=0 F1=0.8295 AP=0.8293 fill=0.51
+  E4   qid  clk          clk_blip_0.2     seed=1 F1=0.8364 AP=0.8368 fill=0.51
+  E4   qid  clk          clk_blip_0.2     seed=2 F1=0.8316 AP=0.8342 fill=0.51
+  E4   qid  field_bf     field_blip_0.0   seed=0 F1=0.9290 AP=0.9550 fill=0.50
+  E4   qid  field_bf     field_blip_0.0   seed=1 F1=0.9323 AP=0.9574 fill=0.50
+  E4   qid  field_bf     field_blip_0.0   seed=2 F1=0.9301 AP=0.9556 fill=0.51
+  E4   qid  field_bf     field_blip_0.01  seed=0 F1=0.9283 AP=0.9542 fill=0.50
+  E4   qid  field_bf     field_blip_0.01  seed=1 F1=0.9311 AP=0.9566 fill=0.50
+  E4   qid  field_bf     field_blip_0.01  seed=2 F1=0.9291 AP=0.9548 fill=0.51
+  E4   qid  field_bf     field_blip_0.02  seed=0 F1=0.9283 AP=0.9536 fill=0.50
+  E4   qid  field_bf     field_blip_0.02  seed=1 F1=0.9310 AP=0.9562 fill=0.50
+  E4   qid  field_bf     field_blip_0.02  seed=2 F1=0.9282 AP=0.9543 fill=0.51
+  E4   qid  field_bf     field_blip_0.05  seed=0 F1=0.9263 AP=0.9511 fill=0.50
+  E4   qid  field_bf     field_blip_0.05  seed=1 F1=0.9292 AP=0.9536 fill=0.50
+  E4   qid  field_bf     field_blip_0.05  seed=2 F1=0.9273 AP=0.9520 fill=0.51
+  E4   qid  field_bf     field_blip_0.1   seed=0 F1=0.9187 AP=0.9434 fill=0.50
+  E4   qid  field_bf     field_blip_0.1   seed=1 F1=0.9231 AP=0.9446 fill=0.50
+  E4   qid  field_bf     field_blip_0.1   seed=2 F1=0.9204 AP=0.9444 fill=0.51
+  E4   qid  field_bf     field_blip_0.2   seed=0 F1=0.8465 AP=0.8741 fill=0.50
+  E4   qid  field_bf     field_blip_0.2   seed=1 F1=0.8450 AP=0.8757 fill=0.50
+  E4   qid  field_bf     field_blip_0.2   seed=2 F1=0.8483 AP=0.8759 fill=0.50
+E5: frequency attack
+aux                        indep_500                  independent                       oracle               perturbed_0.25                perturbed_0.5           
+grouping           best_in_hindsight label_free best_in_hindsight label_free best_in_hindsight label_free best_in_hindsight label_free best_in_hindsight label_free
+encoding      p                                                                                                                                                    
+clk_record    0.00              0.04       0.04              0.02       0.02              0.06       0.06              0.10       0.10              0.06       0.06
+field_bf      0.00              0.20       0.14              0.32       0.28              0.44       0.44              0.14       0.14              0.20       0.12
+field_bf_blip 0.01              0.20       0.14              0.32       0.30              0.44       0.44              0.14       0.12              0.20       0.10
+              0.02              0.22       0.14              0.32       0.28              0.44       0.44              0.10       0.06              0.16       0.16
+              0.05              0.24       0.20              0.34       0.26              0.44       0.34              0.12       0.10              0.12       0.04
+              0.10              0.16       0.16              0.34       0.34              0.44       0.44              0.10       0.08              0.12       0.12
+              0.20              0.04       0.04              0.00       0.00              0.00       0.00              0.04       0.04              0.04       0.04
+field_bf_xor  0.00              0.18       0.18              0.32       0.32              0.44       0.44              0.08       0.08              0.12       0.12
+done in 1133s
